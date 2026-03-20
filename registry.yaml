@@ -1,0 +1,25 @@
+# registry.yaml — Central index of all available templates
+# Items without `repo` are stored locally in this registry.
+# Items with `repo` are references to external GitHub repos.
+# Add entries here as you build your collection using "push" commands.
+
+version: "1.0"
+repository: krprashantpk/copilot-shelf
+
+skills: {}
+
+prompts: {}
+
+mcp:
+  azure:
+    path: mcp/azure.json
+    description: Azure MCP server (resources, deployments, monitoring)
+    tags: [azure, cloud]
+  docs:
+    path: mcp/docs.json
+    description: Microsoft Docs MCP server (documentation search)
+    tags: [docs, microsoft]
+
+instructions: {}
+
+presets: {}

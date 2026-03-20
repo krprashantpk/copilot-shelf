@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cli
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Verify CLI runs
+        run: node bin/cli.js --help
+
+      - name: Test init (dry-run)
+        run: |
+          mkdir -p /tmp/test-project
+          cd /tmp/test-project
+          node $GITHUB_WORKSPACE/cli/bin/cli.js init --dry-run
+
+      - name: Test init
+        run: |
+          mkdir -p /tmp/test-project-real
+          cd /tmp/test-project-real
+          node $GITHUB_WORKSPACE/cli/bin/cli.js init
+          test -f .github/skills/shelf-manager/SKILL.md
+          test -f .vscode/mcp.json
+          echo "All files created successfully"
+
+      - name: Test init --force
+        run: |
+          cd /tmp/test-project-real
+          node $GITHUB_WORKSPACE/cli/bin/cli.js init --force
+          echo "Force overwrite succeeded"
+
+      - name: Verify package.json
+        run: npm pack --dry-run

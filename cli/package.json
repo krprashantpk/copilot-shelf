@@ -1,0 +1,28 @@
+{
+  "name": "copilot-shelf",
+  "version": "0.1.0",
+  "description": "Bootstrap the shelf-manager skill into any project — manage Copilot skills, prompts, and MCP configs from a personal GitHub registry.",
+  "type": "module",
+  "bin": {
+    "copilot-shelf": "./bin/cli.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "templates/"
+  ],
+  "keywords": [
+    "copilot",
+    "github-copilot",
+    "skills",
+    "prompts",
+    "mcp",
+    "scaffolding",
+    "workspace"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
